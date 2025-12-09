@@ -15,7 +15,7 @@ const userListSlice = createSlice({
         setUserData: (state, action) => {
             state.users = action.payload;
         },
-    }, // no regular reducers for now
+    },
     extraReducers: (builder) => {
         builder
             .addCase(userList.pending, (state) => {
@@ -25,7 +25,7 @@ const userListSlice = createSlice({
             .addCase(userList.fulfilled, (state, action) => {
                 console.log(action.payload);
                 state.loading = false;
-                state.users = action.payload; // array from API
+                state.users = action.payload;
             })
             .addCase(userList.rejected, (state, action) => {
                 state.loading = false;
